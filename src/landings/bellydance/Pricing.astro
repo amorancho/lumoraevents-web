@@ -1,0 +1,16 @@
+---
+import type { BellydanceMessages } from "./messages";
+interface Props {
+  content: BellydanceMessages["pricing"];
+}
+const { content } = Astro.props;
+---
+
+<section class="bd-pricing bd-shell bd-section" aria-labelledby="pricing-title">
+  <h2 id="pricing-title">{content.title}</h2>
+  <div>
+    <p>{content.description}</p>
+    <p>{content.closing}</p>
+    <a class="bd-text-link" href="#contacto">{content.cta}</a>
+  </div>
+</section>

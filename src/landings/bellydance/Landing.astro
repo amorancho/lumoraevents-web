@@ -1,0 +1,387 @@
+---
+import { siteConfig } from "../../utils/site";
+import { getPagePath } from "../../utils/routes";
+import { getLocalizedPath } from "../../utils/i18n";
+import { festivals, judges } from "./data";
+import { messages, type BellydanceLocale } from "./messages";
+import Layout from "./Layout.astro";
+import Pricing from "./Pricing.astro";
+
+interface Props {
+  locale: BellydanceLocale;
+}
+const { locale } = Astro.props;
+const t = messages[locale];
+---
+
+<Layout locale={locale}>
+  <a class="bd-skip" href="#main">{t.nav.skip}</a>
+  <header class="bd-header bd-shell">
+    <a
+      class="bd-logo"
+      href={getPagePath(locale, "home")}
+      aria-label={t.nav.home}
+    >
+      <img
+        src={siteConfig.brandLogo}
+        alt="LumoraEvents"
+        width="290"
+        height="59"
+        loading="eager"
+      />
+    </a>
+    <nav class="bd-header-links" aria-label={t.nav.platform}>
+      <a href="#plataforma">{t.nav.platform}</a>
+      <a href="#contacto">{t.nav.contact}</a>
+    </nav>
+    <nav class="bd-languages" aria-label={t.nav.languages}>
+      {
+        (["es", "en"] as const).map((language) => (
+          <a
+            href={getLocalizedPath(language, "bellydance")}
+            hreflang={language}
+            lang={language}
+            aria-label={language === "es" ? "Español" : "English"}
+            aria-current={language === locale ? "page" : undefined}
+          >
+            {language.toUpperCase()}
+          </a>
+        ))
+      }
+    </nav>
+    <a class="bd-button bd-header-demo" href="#contacto">{t.demo}</a>
+  </header>
+
+  <main id="main">
+    <section class="bd-hero bd-shell" aria-labelledby="hero-title">
+      <div class="bd-hero-copy">
+        <h1 id="hero-title">{t.hero.title}</h1>
+        <p class="bd-hero-description">{t.hero.description}</p>
+        <p class="bd-hero-closing">{t.hero.closing}</p>
+        <div class="bd-hero-actions">
+          <a class="bd-button" href="#contacto">{t.demo}</a>
+          <a class="bd-text-link" href="#plataforma">{t.hero.explore}</a>
+        </div>
+      </div>
+      <div class="bd-stage">
+        <div class="bd-stage-photo">
+          <img
+            src="/images/bellydance/hero-1280.webp"
+            srcset="/images/bellydance/hero-640.webp 640w, /images/bellydance/hero-1280.webp 1280w"
+            sizes="(max-width: 800px) 100vw, 530px"
+            alt={t.hero.imageAlt}
+            width="1280"
+            height="720"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="bd-stage-caption">
+          <p>{t.hero.statement.map((line) => <span>{line}</span>)}</p>
+          <span class="bd-stage-label">{t.hero.artLabel}</span>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="plataforma"
+      class="bd-overview bd-shell bd-section"
+      aria-labelledby="overview-title"
+    >
+      <div>
+        <h2 id="overview-title">{t.overview.title}</h2>
+        <div class="bd-channel-flow">
+          <ul>{t.overview.channels.map((channel) => <li>{channel}</li>)}</ul>
+          <svg
+            viewBox="0 0 300 48"
+            fill="none"
+            aria-hidden="true"
+            focusable="false"
+            ><path
+              d="M24 0v12q0 12 12 12h228q12 0 12-12V0M150 24v24"
+              stroke="currentColor"
+              stroke-width="1.5"></path></svg
+          >
+          <span>LumoraEvents</span>
+        </div>
+      </div>
+      <div class="bd-prose">
+        {t.overview.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        <p class="bd-emphasis">{t.overview.closing}</p>
+      </div>
+    </section>
+
+    <section
+      class="bd-registration bd-section bd-shell"
+      aria-labelledby="registrations-title"
+    >
+      <div class="bd-registration-intro">
+        <h2 id="registrations-title">{t.registrations.title}</h2>
+        <p>{t.registrations.description}</p>
+        <div class="bd-registration-index" aria-hidden="true">
+          {t.registrations.keywords.map((keyword) => <span>{keyword}</span>)}
+        </div>
+      </div>
+      <div>
+        <ul class="bd-feature-list">
+          {t.registrations.items.map((item) => <li>{item}</li>)}
+        </ul>
+        <p class="bd-note">{t.registrations.closing}</p>
+      </div>
+    </section>
+
+    <section class="bd-bookings" aria-labelledby="bookings-title">
+      <div class="bd-shell bd-section">
+        <div class="bd-bookings-heading">
+          <h2 id="bookings-title">{t.bookings.title}</h2>
+          <p>{t.bookings.description}</p>
+        </div>
+        <div class="bd-booking-grid">
+          {
+            t.bookings.items.map((item, index) => (
+              <article>
+                <svg
+                  class="bd-booking-art"
+                  viewBox="0 0 180 100"
+                  fill="none"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  {index === 0 && (
+                    <>
+                      <circle cx="68" cy="50" r="32" />
+                      <circle cx="112" cy="50" r="32" />
+                    </>
+                  )}
+                  {index === 1 && (
+                    <>
+                      <rect x="43" y="18" width="76" height="54" rx="9" />
+                      <rect x="61" y="30" width="76" height="54" rx="9" />
+                    </>
+                  )}
+                  {index === 2 && (
+                    <>
+                      <path d="M39 79 90 18l51 61M57 79l33-39 33 39M75 79l15-18 15 18" />
+                    </>
+                  )}
+                  {index === 3 && (
+                    <>
+                      <path d="M90 14v72M54 50h72" />
+                      <circle cx="90" cy="50" r="33" />
+                    </>
+                  )}
+                </svg>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </article>
+            ))
+          }
+        </div>
+        <p class="bd-bookings-closing">{t.bookings.closing}</p>
+      </div>
+    </section>
+
+    <section
+      class="bd-competition bd-shell bd-section"
+      aria-labelledby="competition-title"
+    >
+      <div class="bd-competition-heading">
+        <h2 id="competition-title">{t.competition.title}</h2>
+        <p>{t.competition.description}</p>
+      </div>
+      <div class="bd-competition-body">
+        <div>
+          <ul class="bd-feature-list">
+            {t.competition.items.map((item) => <li>{item}</li>)}
+          </ul>
+          <p class="bd-note">{t.competition.closing}</p>
+        </div>
+        <ol class="bd-score-flow" aria-label={t.competition.flowLabel}>
+          {
+            t.competition.flow.map((step, index) => (
+              <li>
+                <>
+                  <span>{step}</span>
+                  <p>{t.competition.flowNotes[index]}</p>
+                </>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section
+      class="bd-audience bd-shell bd-section"
+      aria-labelledby="audience-title"
+    >
+      <div class="bd-audience-visual" aria-hidden="true">
+        <svg viewBox="0 0 300 110" fill="none" focusable="false"
+          ><path
+            d="M28 80c54 0 54-50 108-50s54 50 108 50"
+            stroke="#7c3aed"
+            stroke-width="20"></path><circle
+            cx="244"
+            cy="80"
+            r="13"
+            fill="#96cf24"></circle></svg
+        >
+        {t.audience.keywords.map((keyword) => <span>{keyword}</span>)}
+      </div>
+      <div>
+        <h2 id="audience-title">{t.audience.title}</h2>
+        <p>{t.audience.description}</p>
+        <p>{t.audience.introduction}</p>
+        <ul class="bd-simple-list">
+          {t.audience.items.map((item) => <li>{item}</li>)}
+        </ul>
+        <p>{t.audience.closing}</p>
+        <a class="bd-button" href="#contacto">{t.demo}</a>
+      </div>
+    </section>
+
+    <section class="bd-support" aria-labelledby="support-title">
+      <div class="bd-shell bd-section">
+        <div class="bd-support-intro">
+          <h2 id="support-title">{t.support.title}</h2>
+          <p class="bd-support-statement">{t.support.statement}</p>
+        </div>
+        <div class="bd-prose">
+          <p class="bd-emphasis">{t.support.introduction}</p>
+          <p>{t.support.description}</p>
+          <ul class="bd-support-list">
+            {t.support.items.map((item) => <li>{item}</li>)}
+          </ul>
+          <p>{t.support.closing}</p>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="bd-festivals bd-shell bd-section"
+      aria-labelledby="festivals-title"
+    >
+      <div class="bd-section-heading">
+        <h2 id="festivals-title">{t.festivals.title}</h2><p>
+          {t.festivals.description}
+        </p>
+      </div>
+      <ul class="bd-festival-grid">
+        {
+          festivals.map((festival) => (
+            <li>
+              {festival.image && (
+                <img
+                  src={festival.image}
+                  alt=""
+                  width="200"
+                  height="112"
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
+              <span>{festival.name}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section
+      class="bd-judges bd-shell bd-section"
+      aria-labelledby="judges-title"
+    >
+      <div class="bd-section-heading">
+        <h2 id="judges-title">{t.judges.title}</h2><p>{t.judges.description}</p>
+      </div>
+      <ul class="bd-judge-grid">
+        {
+          judges.map((judge) => (
+            <li>
+              {judge.image && (
+                <img
+                  src={judge.image}
+                  alt=""
+                  width="160"
+                  height="160"
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
+              <span>{judge.name}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <Pricing content={t.pricing} />
+
+    <section id="contacto" class="bd-contact" aria-labelledby="contact-title">
+      <div class="bd-shell bd-section">
+        <h2 id="contact-title">{t.contact.title}</h2>
+        <p>{t.contact.description}</p>
+        <p class="bd-contact-closing">{t.contact.closing}</p>
+        <div class="bd-contact-actions">
+          <a
+            class="bd-button bd-instagram"
+            href="https://www.instagram.com/lumoraevents.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+              focusable="false"
+              ><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle
+                cx="12"
+                cy="12"
+                r="4"></circle><circle
+                cx="17.5"
+                cy="6.5"
+                r=".75"
+                fill="currentColor"
+                stroke="none"></circle></svg
+            >
+            {t.contact.instagram}
+          </a>
+          <a class="bd-email" href="mailto:info@lumoraevents.net"
+            >{t.contact.email}<span>info@lumoraevents.net</span></a
+          >
+        </div>
+        <a
+          class="bd-instagram-handle"
+          href="https://www.instagram.com/lumoraevents.app/"
+          target="_blank"
+          rel="noopener noreferrer">@lumoraevents.app</a
+        >
+      </div>
+    </section>
+  </main>
+
+  <footer class="bd-footer bd-shell">
+    <div>
+      <a
+        class="bd-logo"
+        href={getPagePath(locale, "home")}
+        aria-label={t.nav.home}
+        ><img
+          src={siteConfig.brandLogo}
+          alt="LumoraEvents"
+          width="290"
+          height="59"
+          loading="lazy"
+        /></a
+      ><p>{t.footer.tagline}</p>
+    </div>
+    <nav
+      aria-label={locale === "es" ? "Información legal" : "Legal information"}
+    >
+      <a href={getPagePath(locale, "privacy")}>{t.footer.privacy}</a><a
+        href={getPagePath(locale, "cookies")}>{t.footer.cookies}</a
+      >
+    </nav>
+    <p class="bd-copyright">© {new Date().getFullYear()} LumoraEvents</p>
+  </footer>
+</Layout>

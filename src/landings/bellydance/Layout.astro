@@ -1,0 +1,59 @@
+---
+import {
+  getAlternateLinks,
+  getCanonicalUrl,
+  getLocaleDefinition,
+} from "../../utils/i18n";
+import { siteConfig } from "../../utils/site";
+import { messages, type BellydanceLocale } from "./messages";
+import "./styles.css";
+
+interface Props {
+  locale: BellydanceLocale;
+}
+const { locale } = Astro.props;
+const { meta } = messages[locale];
+const canonical = getCanonicalUrl(locale, "bellydance");
+const image = new URL(siteConfig.ogImage, siteConfig.siteUrl).href;
+const localeDefinition = getLocaleDefinition(locale);
+---
+
+<!doctype html>
+<html lang={locale} class="bd-document">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    <meta name="theme-color" content={siteConfig.themeColor} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="canonical" href={canonical} />
+    {
+      getAlternateLinks("bellydance").map(({ href, hreflang }) => (
+        <link rel="alternate" href={href} hreflang={hreflang} />
+      ))
+    }
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={localeDefinition.ogLocale} />
+    <meta
+      property="og:locale:alternate"
+      content={getLocaleDefinition(locale === "es" ? "en" : "es").ogLocale}
+    />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={meta.imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={meta.title} />
+    <meta name="twitter:description" content={meta.description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={meta.imageAlt} />
+  </head>
+  <body class="bd-page"><slot /></body>
+</html>
