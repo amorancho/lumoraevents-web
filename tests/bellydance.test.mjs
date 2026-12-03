@@ -20,9 +20,9 @@ const languages = [
   },
 ];
 const festivals = [
-  "Etoiles d'Oriente Fest",
+  "Etoiles d'Orient Fest",
   "Hips Don't Lie",
-  "Weekined Experience",
+  "Weekend Experience",
   "Leyla Raqs BCN",
   "Star Shine",
   "London Raks Intensive",

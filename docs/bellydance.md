@@ -29,7 +29,7 @@ La plantilla mantiene las once secciones. Por petición del propietario, se elim
 
 ## Recursos y decisiones pendientes
 
-Se han reutilizado los logos corporativos existentes de Etoiles, Weekend Experience y Leyla Raqs BCN. Se han añadido los archivos facilitados por el propietario para Gold Festival, London Raks Intensive, Star Shine y Alraqs Festival, y sustituido el logo de Hips Don't Lie por el nuevo PNG. Los ocho festivales tienen ya su logotipo asignado. Las grafías públicas de los nombres permanecen exactamente como en el documento, incluidos **Etoiles d'Oriente Fest** y **Weekined Experience**; el propietario debe validarlas.
+Se han reutilizado los logos corporativos existentes de Etoiles, Weekend Experience y Leyla Raqs BCN. Se han añadido los archivos facilitados por el propietario para Gold Festival, London Raks Intensive, Star Shine y Alraqs Festival, y sustituido el logo de Hips Don't Lie por el nuevo PNG. Los ocho festivales tienen ya su logotipo asignado. Las grafías públicas **Etoiles d'Orient Fest** y **Weekend Experience** incorporan las correcciones facilitadas por el propietario.
 
 La imagen del hero procede del archivo `Bailarina de danza del vientre bajo luces púrpura.png` adjuntado por el propietario. Se convierte con la dependencia `sharp` ya instalada a WebP de 640 y 1280 píxeles de ancho, calidad 85, sin filtros ni recortes del archivo. Los derivados pesan 32.076 y 83.224 bytes, frente a los 1.937.525 bytes del PNG, y se guardan en `public/images/bellydance/hero-640.webp` y `hero-1280.webp`, compartidos por ES/EN mediante `srcset`. El encuadre se controla con CSS, priorizando el rostro; la imagen se carga con prioridad alta y dimensiones explícitas.
 

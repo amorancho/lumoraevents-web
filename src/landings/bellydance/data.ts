@@ -15,7 +15,7 @@ export interface Judge {
 export const festivals: readonly Festival[] = [
   {
     id: "etoiles",
-    name: "Etoiles d'Oriente Fest",
+    name: "Etoiles d'Orient Fest",
     image: "/images/events/event-01.webp",
   },
   {
@@ -25,7 +25,7 @@ export const festivals: readonly Festival[] = [
   },
   {
     id: "weekined",
-    name: "Weekined Experience",
+    name: "Weekend Experience",
     image: "/images/events/event-09.webp",
   },
   {
