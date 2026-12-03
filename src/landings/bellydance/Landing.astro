@@ -84,6 +84,36 @@ const t = messages[locale];
     </section>
 
     <section
+      class="bd-festivals bd-shell bd-section"
+      aria-labelledby="festivals-title"
+    >
+      <div class="bd-section-heading">
+        <h2 id="festivals-title">{t.festivals.title}</h2><p>
+          {t.festivals.description}
+        </p>
+      </div>
+      <ul class="bd-festival-grid">
+        {
+          festivals.map((festival) => (
+            <li>
+              {festival.image && (
+                <img
+                  src={festival.image}
+                  alt=""
+                  width="200"
+                  height="112"
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
+              <span>{festival.name}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section
       id="plataforma"
       class="bd-overview bd-shell bd-section"
       aria-labelledby="overview-title"
@@ -255,36 +285,6 @@ const t = messages[locale];
           <p>{t.support.closing}</p>
         </div>
       </div>
-    </section>
-
-    <section
-      class="bd-festivals bd-shell bd-section"
-      aria-labelledby="festivals-title"
-    >
-      <div class="bd-section-heading">
-        <h2 id="festivals-title">{t.festivals.title}</h2><p>
-          {t.festivals.description}
-        </p>
-      </div>
-      <ul class="bd-festival-grid">
-        {
-          festivals.map((festival) => (
-            <li>
-              {festival.image && (
-                <img
-                  src={festival.image}
-                  alt=""
-                  width="200"
-                  height="112"
-                  loading="lazy"
-                  decoding="async"
-                />
-              )}
-              <span>{festival.name}</span>
-            </li>
-          ))
-        }
-      </ul>
     </section>
 
     <section
